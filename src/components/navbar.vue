@@ -83,13 +83,23 @@ const isDropdownOpen = ref(false);
 // Get user's name from Firebase Auth
 let unsubscribeAuth;
 onMounted(() => {
-  unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+  unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
     if (user) {
       userName.value = user.displayName || user.email;
+
+      // 🔥 VERY IMPORTANT: force-refresh the token so custom claims appear
+      const freshToken = await user.getIdToken(true);
+
+      // Store the token (localStorage OR a state manager)
+      localStorage.setItem("hasura_token", freshToken);
+
+      console.log("🔥 Fresh Firebase Token:", freshToken);
     } else {
       userName.value = "Guest";
+      localStorage.removeItem("hasura_token");
     }
   });
+
 });
 
 watch(isDarkTheme, (newTheme) => {

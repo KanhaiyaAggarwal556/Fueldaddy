@@ -1,11 +1,11 @@
 <template>
   <div class="page-container">
-    <div class="video-background">
+    <!-- <div class="video-background">
       <video autoplay loop muted playsinline>
         <source src="../assets/home_video.mp4" type="video/mp4" />
       </video>
-      <div class="video-overlay"></div>
-    </div>
+      <div class="video-overlay"></div> -->
+    <!-- </div> -->
 
     <div class="content">
       <Navbar />

@@ -77,6 +77,8 @@ const formError = ref("");
 const router = useRouter();
 const showPassword = ref(false);
 
+
+
 addIcons(HiEye, HiEyeOff, FcGoogle);
 
 const emailError = computed(() => {
@@ -93,11 +95,14 @@ const handleSubmit = async () => {
   }
 
   try {
-    await signInWithEmailAndPassword(
-      auth,
-      email.value.trim(),
-      password.value.trim()
-    );
+
+    const userCredential = await signInWithEmailAndPassword(
+  auth,
+  email.value.trim(),
+  password.value.trim()
+);
+const token = await userCredential.user.getIdToken(true);
+console.log("Firebase Token:", token);
     console.log("Login successful");
     router.push("/home");
     email.value = "";
